@@ -9,6 +9,8 @@ const DUMMY_USER_MESSAGES = [
   "I have a question",
   "Could you explain that better?",
   "Thanks for your help",
+  "Can you give me an example?",
+  "What's the next step I should take?",
 ];
 
 const DUMMY_AI_MESSAGES = [
@@ -20,6 +22,8 @@ const DUMMY_AI_MESSAGES = [
   "Feel free to ask anything. I'm here to help you.",
   "Let me break that down for you in simpler terms...",
   "You're welcome! Is there anything else you'd like to know?",
+  "Sure! Here's an example that might make it clearer...",
+  "Next, I'd recommend trying this approach to move forward.",
 ];
 
 export const generateDummyMessages = (
@@ -32,7 +36,7 @@ export const generateDummyMessages = (
   for (let i = 0; i < count; i++) {
     const isUser = i % 2 === 0;
     const messageList = isUser ? DUMMY_USER_MESSAGES : DUMMY_AI_MESSAGES;
-    const content = messageList[Math.floor(Math.random() * messageList.length)];
+    const content = messageList[Math.floor(i/2) % messageList.length];
 
     messages.push({
       id: `msg-${startId + i}`,
