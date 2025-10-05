@@ -209,7 +209,10 @@ export default function Dashboard() {
                         ? "var(--mantine-color-blue-light)"
                         : undefined,
                   }}
-                  onClick={() => dispatch(setActiveChatroom(room.id))}
+                  onClick={() => {
+                    dispatch(setActiveChatroom(room.id));
+                    setSearchQuery("");
+                  }}
                 >
                   <Group justify="space-between">
                     <div style={{ flex: 1, minWidth: 0 }}>
